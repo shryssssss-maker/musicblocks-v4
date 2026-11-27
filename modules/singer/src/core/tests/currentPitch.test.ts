@@ -83,6 +83,18 @@ describe('class CurrentPitch', () => {
             expect(Math.round(cp.freq)).toBe(392);
         });
 
+        test.each([
+            ['mi', 'e'],
+            ['mib', 'eb'],
+        ])("Set solfege pitch '%s' to match letter note '%s'", (syllable, letter) => {
+            const pitch = new CurrentPitch();
+            const expected = new CurrentPitch();
+            expected.setPitch(letter, 4);
+            pitch.setPitch(syllable, 4);
+            expect(pitch.genericName).toBe(expected.genericName);
+            expect(pitch.freq).toBe(expected.freq);
+        });
+
         test('Set pitch to pitch number 55 and expect frequency to be 392 Hz', () => {
             cp.setPitch(55);
             expect(Math.round(cp.freq)).toBe(392);
